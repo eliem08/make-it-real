@@ -108,8 +108,31 @@ make-it-real order-update PO-00001 shipped --tracking 1Z999
 make-it-real orders
 ```
 
-Orders live in `orders.json` (or `--store`, or `MAKE_IT_REAL_STORE`). Sending the job to a manufacturer and
-charging the customer happen outside this tool.
+Orders live in `orders.json` (or `--store`, or `MAKE_IT_REAL_STORE`). Charging the customer happens outside
+this tool.
+
+## Customer prices and manufacturers
+
+```bash
+make-it-real price-card --markup 40 --method-markup screen_print=60 --min-margin 25 --business "Acme Merch" --out card.html
+make-it-real order-place "Ana Diaz" examples/tshirt.json --ship-to "1 Main St, Lyon"
+#   cost $403.00 ($6.30/unit + $25 setup), about 10 days
+#   customer pays $644.80; your margin $241.80
+make-it-real maker-add "Lyon Print Co" --email orders@lyonprint.example --methods dtg,screen_print
+make-it-real order-send PO-00001 --maker "Lyon Print Co"
+```
+
+- **Price card:** the quote is your cost. The card adds your markup (per method if you like) with a floor of
+  `--min-margin` dollars per order. It prints for every product and quantity break, and `--out` writes a page
+  to share with customers. Orders placed afterwards record cost, price and margin.
+- **Manufacturers:** `order-send` emails the job (product, method, quantity, spec, ship-to and the cost you
+  expect to pay) through your mail account (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`,
+  `SMTP_FROM`).
+  - The customer's price and your margin are never in that email.
+  - A maker is only sent methods they make, and an order is sent once.
+  - If the email fails, nothing is recorded.
+- **Not yet tested live:** sending is tested with a stand-in mail server, and no manufacturer has received an
+  order yet.
 
 ## Roadmap
 

@@ -1,5 +1,12 @@
 [
  {
+  "op": "price-card",
+  "payload": {
+   "markup": 40.0,
+   "business": "Acme Merch"
+  }
+ },
+ {
   "op": "order-place",
   "payload": {
    "customer": "Ana Diaz",
@@ -49,5 +56,17 @@
     "content": "{\"template\": \"enclosure\", \"quantity\": 25, \"model\": {\"x_mm\": 90, \"y_mm\": 60, \"z_mm\": 30, \"wall_mm\": 1.6}}\n"
    }
   }
+ },
+ {
+  "op": "maker-add",
+  "payload": {
+   "name": "Lyon Print Co",
+   "email": "orders@lyonprint.example",
+   "methods": "dtg,screen_print"
+  }
+ },
+ {
+  "op": "makers",
+  "payload": {}
  }
 ]
